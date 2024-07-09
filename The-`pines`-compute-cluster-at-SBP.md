@@ -22,10 +22,25 @@ Navigate and interact with `pines` as you would any Linux-based operating system
 
 ## Requesting resources
 `pines` uses the [SLURM](https://slurm.schedmd.com/quickstart.html) job scheduling software.  
-*Requesting an interactive session.*  An example command to start an interactive session using resources on a compute node:[^2]
-```srun --partition=normal --pty --nodes=1 --ntasks-per-node=1 -t 04:00:00 --mem=16G --wait=0 --export=ALL /bin/bash```
-*Running a script.*
+*Requesting an interactive session.*  An example command to start an interactive session using resources on a compute node:
+```srun --partition=normal --pty --nodes=1 --ntasks-per-node=1 --time=04:00:00 --mem=16G --wait=0 --export=ALL /bin/bash```[^2]  
+Explained, this means  
 
+*Running a script.* You can also specify SLURM flags using the `#SBATCH` prefix at the start of a line in a bash script:
+```sbatch helloworld.sbatch```
+(Contents of helloworld.sbatch:)
+```
+#!/bin/bash
+#SBATCH --partition=normal
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --time=0-04:00:00
+#SBATCH --mem=16G
+#SBATCH --wait=0
+#SBATCH --export=ALL
+
+echo "Hello world!"
+```
 ## Chavez lab filesystem
 Logging into `pines` will place you in your `$HOME` directory, `/home/myusername`. As a member of the `chavez_lab` group, and you also have personal storage space at `/mnt/beegfs/shares/chavez_lab/myusername`.  By default, only you have permissions to read, write or execute files in these directories.
 
