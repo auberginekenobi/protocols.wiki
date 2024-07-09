@@ -22,12 +22,14 @@ Navigate and interact with `pines` as you would any Linux-based operating system
 
 ## Requesting resources
 `pines` uses the [SLURM](https://slurm.schedmd.com/quickstart.html) job scheduling software.  
-*Requesting an interactive session.*  An example command to start an interactive session using resources on a compute node:
-```srun --partition=normal --pty --nodes=1 --ntasks-per-node=1 --time=04:00:00 --mem=16G --wait=0 --export=ALL /bin/bash```[^2]  
-Explained, this means  
-
-*Running a script.* You can also specify SLURM flags using the `#SBATCH` prefix at the start of a line in a bash script:
-```sbatch helloworld.sbatch```
+*Requesting an interactive session.*  An interactive session lets you see input and output of your commands in real time. An example command to start an interactive session using resources on a compute node:[^2]  
+```
+srun --partition=normal --pty --nodes=1 --ntasks-per-node=1 --time=04:00:00 --mem=16G --wait=0 --export=ALL /bin/bash
+```
+*Running a script.* You can also submit a *batch job* to run in the background. A batch job does not require an active connection to `pines` and terminates when the job completes, raises an error, is cancelled or reaches its time limit. To run a batch job, specify SLURM flags using the `#SBATCH` prefix at the start of a line in a bash script:
+```
+sbatch helloworld.sbatch
+```
 (Contents of helloworld.sbatch:)
 ```
 #!/bin/bash
@@ -77,7 +79,16 @@ Figure 1: Chavez lab file system structure on pines:
 * *Don't run compute tasks on the head node.* The head node is for user input/output and file transfer. If you occupy the head node's resources, others may not be able to access `pines`.
 * *Set permissions.* If you create a directory or file in a shared location, change permissions so others can access it if they need to. 
 
-## 
+## Logging out
+You can end your session in pines, or your interactive session on a compute node, using `Ctrl+D`.
+
+## Cheat sheet
+log in: `ssh pines`  
+log out: `Ctrl+D`  
+view a summary of current cluster status: `sinfo`  
+submit a batch job: `sbatch myscript.sbatch`  
+view completion status of jobs run on the calendar day: `sacct`  
+cancel a job: `scancel [job ID]`  
 
 ## Footnotes
 
@@ -97,4 +108,10 @@ high          up   infinite      2   idle n[003-004]
 gpu-normal    up   infinite      2    mix gpu[002-003]
 gpu-normal    up   infinite      4   idle gpu[001,004-006]
 ```
+
+[^2]: I use an *alias* to start an interactive compute session with reasonable default settings:
+```
+alias ish='srun --partition=normal --pty --nodes=1 --ntasks-per-node=1 -t 04:00:00 --mem=16G --wait=0 --export=ALL /bin/bash'
+```
+Add this line to your `~/.bash_aliases` to use the `ish` shortcut command.
 
