@@ -30,7 +30,7 @@ srun --partition=normal --pty --nodes=1 --ntasks-per-node=1 --time=04:00:00 --me
 ```
 sbatch helloworld.sbatch
 ```
-(Contents of `helloworld.sbatch`:)
+(Contents of `helloworld.sbatch`):
 ```
 #!/bin/bash
 #SBATCH --partition=normal
