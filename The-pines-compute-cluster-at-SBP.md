@@ -73,7 +73,7 @@ Figure 1: Chavez lab file system structure on pines:
 
 ## Etiquette
 `pines` is a shared resource. Here are best practices to keep you and your colleagues happy.
-* *Document.* Include a `readme.txt` file in your directories so posterity (including future you) know what was done here.
+* *Document.* Include a `readme.txt` file in your directories so posterity (including future you) knows what was done here.
 * *Don't run compute tasks on the head node.* The head node is for user input/output and file transfer. If you occupy the head node's resources, others may not be able to access `pines`.
 * *Set permissions.* If you create a directory or file in a shared location, change permissions so others can access it if they need to. 
 
