@@ -1,5 +1,3 @@
-# The `pines` compute cluster at SBP
-
 ## What is `pines`?
 `pines` is the name of the *high-performance compute cluster* (HPC) at SBP. Simply, a HPC is a network which provisions hardware resources (CPUs, GPUs, and RAM) to users on demand.
 
